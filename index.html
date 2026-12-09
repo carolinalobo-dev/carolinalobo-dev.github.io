@@ -223,7 +223,22 @@ nav.scrolled .nav-pill{border-color:var(--line-2);box-shadow:0 10px 40px -12px r
 .p-card.feat .p-body{padding:36px 40px}
 .p-card.feat h3{font-size:1.9rem}
 .p-img{aspect-ratio:16/10;position:relative;overflow:hidden;flex-shrink:0}
-.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.p-img img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s}
+.p-img::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(11,10,16,.35));pointer-events:none}
+.shots{position:absolute;right:12px;bottom:12px;z-index:1;font-family:var(--mono);font-size:.72rem;padding:5px 10px;border-radius:8px;background:rgba(11,10,16,.75);backdrop-filter:blur(6px);border:1px solid var(--line-2);color:var(--text)}
+/* Galería del detalle */
+.gal{background:#08070c;border-bottom:1px solid var(--line)}
+.gal-main{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.gal-main img{width:100%;height:100%;object-fit:contain;animation:fade .25s}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);
+  background:rgba(11,10,16,.7);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;transition:.2s}
+.gal-nav:hover{background:var(--lila);color:#0b0a10}
+.gal-nav.prev{left:12px}.gal-nav.next{right:12px}
+.thumbs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.thumb{flex:0 0 auto;width:104px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:none;cursor:pointer;opacity:.55;transition:.2s}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.thumb:hover{opacity:.85}.thumb.on{border-color:var(--lila);opacity:1}
+.gal-note{font-family:var(--mono);font-size:.72rem;color:var(--mute);padding:0 16px 12px}
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;transition:transform .6s;
   background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),var(--g);
   background-size:24px 24px,24px 24px,cover}
@@ -248,7 +263,7 @@ nav.scrolled .nav-pill{border-color:var(--line-2);box-shadow:0 10px 40px -12px r
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(5,5,8,.75);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal.open{display:flex;animation:fade .25s}
-.modal-box{background:var(--surface);border:1px solid var(--line-2);border-radius:24px;max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative;animation:pop .3s}
+.modal-box{background:var(--surface);border:1px solid var(--line-2);border-radius:24px;max-width:960px;width:100%;max-height:90vh;overflow:auto;position:relative;animation:pop .3s}
 .modal-box .p-img{aspect-ratio:16/7}
 .modal-box .p-body{padding:30px 34px 34px}
 .modal-close{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:11px;border:1px solid var(--line-2);background:rgba(11,10,16,.7);color:#fff;font-size:1.3rem;cursor:pointer}
@@ -536,7 +551,7 @@ const DATA = {
     { nombre: "Docker Compose", cat: "herramientas", icono: "d:docker/docker-plain" },
     { nombre: "Vercel", cat: "herramientas", icono: "s:vercel/ffffff" },
     { nombre: "Render", cat: "herramientas", icono: "s:render/ffffff" },
-    { nombre: "OpenAI API", cat: "otras", icono: "s:openai/ffffff" },
+    { nombre: "OpenAI API", cat: "otras", icono: "" },
     { nombre: "Gemini API", cat: "otras", icono: "s:googlegemini" },
     { nombre: "Telegram Bot API", cat: "otras", icono: "s:telegram" },
     { nombre: "Tkinter", cat: "otras", icono: "d:python/python-plain" },
@@ -545,18 +560,21 @@ const DATA = {
   ],
 
   // estado: "desarrollo" | "destacado" | "" (sin badge)
-  // imagen: ruta al banner (vacío = banner con degradé y el nombre)
+  // imagenes: capturas del proyecto (la primera es la portada; vacío = portada con degradé y el nombre)
+  // nota: aclaración que aparece debajo de la galería
   proyectos: [
     {
-      titulo: "Lobo Alquileres", estado: "destacado", imagen: "",
+      titulo: "Lobo Alquileres", estado: "destacado", imagenes: ["assets/proyectos/lobo-1.webp", "assets/proyectos/lobo-2.webp", "assets/proyectos/lobo-3.webp", "assets/proyectos/lobo-4.webp"],
+      nota: "Capturas de la app real corriendo con datos de ejemplo.",
       descripcion: "SaaS multi-tenant para la gestión de alquileres e inmobiliarias. Proyecto propio, en producción.",
       detalle: "Proyecto propio full stack (2026 – presente). Plataforma SaaS multi-tenant para inmobiliarias: API REST con 6 controladores protegida con Spring Security y JWT, generación automática de cuotas con ajuste por IPC/ICL y despliegue en producción.",
       features: ["API REST segura con Spring Security y JWT", "Cuotas automáticas con ajuste IPC/ICL", "Arquitectura multi-tenant"],
       tecnologias: ["Java", "Spring Boot 3", "React", "TypeScript", "PostgreSQL", "Docker", "Vercel"],
-      github: "https://github.com/carolinalobo-dev/lobo-alquileres", demo: "https://lobo-alquileres.vercel.app"
+      github: "https://github.com/carolinalobo-dev/lobo-alquileres", demo: ""  /* demo en Vercel: volver a poner "https://lobo-alquileres.vercel.app" cuando esté pública */
     },
     {
-      titulo: "AEGIS Urban", estado: "destacado", imagen: "",
+      titulo: "AEGIS Urban", estado: "destacado", imagenes: ["assets/proyectos/aegis-1.webp", "assets/proyectos/aegis-2.webp", "assets/proyectos/aegis-3.webp", "assets/proyectos/aegis-4.webp"],
+      nota: "Capturas de la app real corriendo con datos de ejemplo.",
       descripcion: "Plataforma de emergencias para ciudades inteligentes con alertas en tiempo real.",
       detalle: "Desarrolladora en un equipo de 5 con Scrum (mayo – noviembre 2026). Plataforma de orquestación logística y alerta temprana ante catástrofes climáticas: alertas en tiempo real por WebSockets, motor de simulación de crisis, CI/CD con GitHub Actions y patrones de diseño (Strategy, Observer, Factory Method, Composite).",
       features: ["Alertas en tiempo real por WebSockets", "Motor de simulación de crisis", "CI/CD y patrones de diseño"],
@@ -564,15 +582,17 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/AEGIS-Urban", demo: ""
     },
     {
-      titulo: "GymConnect", estado: "", imagen: "",
+      titulo: "GymConnect", estado: "", imagenes: ["assets/proyectos/gym-1.webp", "assets/proyectos/gym-2.webp", "assets/proyectos/gym-3.webp"],
+      nota: "Capturas de la app real corriendo con datos de ejemplo.",
       descripcion: "Plataforma full stack para gimnasios: clases, roles, tienda y panel de administración.",
       detalle: "Programadora y diseñadora UI en un equipo de 5 (abril – noviembre 2025). Plataforma con 24 endpoints REST en 6 módulos: reserva de clases, tienda online, acceso por roles (admin, instructor y cliente) y aprobación por email.",
       features: ["24 endpoints REST en 6 módulos", "Roles: admin, instructor y cliente", "Reservas de clases y tienda online"],
       tecnologias: ["React", "Vite", "Node.js", "Express", "Sequelize", "SQL", "Vercel"],
-      github: "https://github.com/carolinalobo-dev/Proyecto-II-GymConnect", demo: "https://proyecto-ii-gym-connect.vercel.app"
+      github: "https://github.com/carolinalobo-dev/Proyecto-II-GymConnect", demo: ""  /* demo en Vercel: volver a poner "https://proyecto-ii-gym-connect.vercel.app" cuando esté pública */
     },
     {
-      titulo: "Ahorro Compartido", estado: "", imagen: "",
+      titulo: "Ahorro Compartido", estado: "", imagenes: ["assets/proyectos/ahorro-1.webp"],
+      nota: "Maqueta armada a partir del código: mismas pantallas, colores y textos de la app.",
       descripcion: "App iOS de ahorro en pareja con presupuesto por sobres, metas y ubicación compartida.",
       detalle: "Aplicación móvil para iOS pensada para parejas que ahorran juntas, construida con SwiftUI y arquitectura MVVM.",
       features: ["Presupuesto por sobres", "Metas de ahorro", "Ubicación compartida"],
@@ -580,7 +600,8 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/AppdeAhorro", demo: ""
     },
     {
-      titulo: "Administración de Gastos", estado: "", imagen: "",
+      titulo: "Administración de Gastos", estado: "", imagenes: ["assets/proyectos/gastos-1.webp"],
+      nota: "Maqueta armada a partir del código: mismas pantallas, colores y textos de la app.",
       descripcion: "Gestor de gastos del hogar con un bot de Telegram e IA que entiende lenguaje natural.",
       detalle: "Bot de Telegram que usa IA (OpenAI / Gemini) para interpretar mensajes escritos en lenguaje natural, registrar los gastos del hogar y generar resúmenes.",
       features: ["Bot de Telegram", "IA que interpreta lenguaje natural", "Registro y resúmenes de gastos"],
@@ -588,7 +609,8 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/AdministraciondeGastos", demo: ""
     },
     {
-      titulo: "Profesor Virtual", estado: "", imagen: "",
+      titulo: "Profesor Virtual", estado: "", imagenes: ["assets/proyectos/profe-1.webp", "assets/proyectos/profe-2.webp"],
+      nota: "Capturas de la app real corriendo con datos de ejemplo.",
       descripcion: "Backend con IA para un profesor virtual que responde consultas de estudiantes.",
       detalle: "Backend en Node.js y Express que integra IA para funcionar como chatbot educativo (Generación T, Módulo 3).",
       features: ["Chatbot educativo con IA", "API con Express", "Integración con OpenAI"],
@@ -596,7 +618,8 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/profesor-virtual", demo: ""
     },
     {
-      titulo: "Despacho Logístico CABA", estado: "", imagen: "",
+      titulo: "Despacho Logístico CABA", estado: "", imagenes: ["assets/proyectos/despacho-1.webp"],
+      nota: "Maqueta armada a partir del código: mismas pantallas, colores y textos de la app.",
       descripcion: "Sistema de monitoreo y gestión de despachos seguros en la Ciudad de Buenos Aires.",
       detalle: "App de escritorio en Python que calcula rutas de entrega en CABA usando APIs de geocodificación (GCBA), ruteo (OSRM) y clima (Open-Meteo), con tráfico por franja horaria y alertas de clima.",
       features: ["Cálculo de rutas con OSRM", "Tráfico por franja horaria", "Alertas de clima"],
@@ -604,7 +627,8 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/DeliverysProyect", demo: ""
     },
     {
-      titulo: "Agua Limpia, Vida Sana", estado: "", imagen: "",
+      titulo: "Agua Limpia, Vida Sana", estado: "", imagenes: ["assets/proyectos/agua-1.webp"],
+      nota: "Captura del sitio publicado.",
       descripcion: "Sitio de concientización sobre la contaminación del Río de la Plata, alineado a los ODS.",
       detalle: "Sitio web desarrollado en el programa Jóvenes Profesionales en IT de Chicas en Tecnología, para concientizar sobre la contaminación del Río de la Plata, alineado a los Objetivos de Desarrollo Sostenible de la ONU.",
       features: ["Concientización ambiental", "Alineado a los ODS", "Contaminación del Río de la Plata"],
@@ -612,7 +636,8 @@ const DATA = {
       github: "https://github.com/carolinalobo-dev/CET-Agua-Limpia-Vida-Sana", demo: "https://carolinalobo-dev.github.io/CET-Agua-Limpia-Vida-Sana/"
     },
     {
-      titulo: "Cerebro Casa", estado: "", imagen: "",
+      titulo: "Cerebro Casa", estado: "", imagenes: ["assets/proyectos/cerebro-1.webp"],
+      nota: "Ilustración del sistema.",
       descripcion: "Domótica con Arduino para automatizar funciones de una vivienda inteligente.",
       detalle: "Desarrolladora en un equipo de 2 (2025). Sistema de control y programación con sensores y actuadores para automatizar funciones de una casa inteligente.",
       features: ["Sensores y actuadores", "Automatización del hogar", "Prototipo con Arduino / ESP32"],
@@ -769,9 +794,22 @@ $('filters').addEventListener('click', e => {
 });
 
 /* ---------- Proyectos ---------- */
-const cover = (p, i) => `<div class="p-img">${p.imagen
-  ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}">`
-  : `<div class="cover" style="--g:${GRADS[i % GRADS.length]}"><span class="path">~/${slug(p.titulo)}</span><span class="big">${esc(p.titulo)}</span></div>`}</div>`;
+const fotos = p => p.imagenes && p.imagenes.length ? p.imagenes : (p.imagen ? [p.imagen] : []);
+const cover = (p, i) => { const f = fotos(p); return `<div class="p-img">${f.length
+  ? `<img src="${esc(f[0])}" alt="${esc(p.titulo)}" loading="lazy">${f.length > 1 ? `<span class="shots">${f.length} capturas</span>` : ''}`
+  : `<div class="cover" style="--g:${GRADS[i % GRADS.length]}"><span class="path">~/${slug(p.titulo)}</span><span class="big">${esc(p.titulo)}</span></div>`}</div>`; };
+// Galería del detalle: imagen grande + miniaturas
+const galeria = (p, i) => {
+  const f = fotos(p);
+  if (!f.length) return cover(p, i);
+  return `<div class="gal" data-n="${f.length}">
+    <div class="gal-main"><img id="galImg" src="${esc(f[0])}" alt="${esc(p.titulo)}">
+      ${f.length > 1 ? `<button class="gal-nav prev" data-step="-1" aria-label="Anterior">‹</button><button class="gal-nav next" data-step="1" aria-label="Siguiente">›</button>` : ''}
+    </div>
+    ${f.length > 1 ? `<div class="thumbs">${f.map((x, k) => `<button class="thumb ${k ? '' : 'on'}" data-k="${k}"><img src="${esc(x)}" alt=""></button>`).join('')}</div>` : ''}
+    ${p.nota ? `<p class="gal-note">${esc(p.nota)}</p>` : ''}
+  </div>`;
+};
 const links = p => `<div class="p-links">
   ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" title="Código">${ICONS.github}</a>` : ''}
   ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener" title="Demo">${ICONS.link}</a>` : ''}</div>`;
@@ -802,7 +840,8 @@ $('projects').addEventListener('click', e => {
   if (e.target.closest('a')) return;
   const card = e.target.closest('.p-card'); if (!card) return;
   const i = +card.dataset.i, p = DATA.proyectos[i];
-  openModal(`${cover(p, i)}
+  galK = 0;
+  openModal(`${galeria(p, i)}
     <div class="p-body">
       <div class="p-meta"><span>proyecto ${pad(i + 1)}</span>${badge(p.estado)}</div>
       <div class="p-head"><h3>${esc(p.titulo)}</h3></div>
@@ -817,6 +856,24 @@ $('projects').addEventListener('click', e => {
 });
 $('timeline').addEventListener('click', e => {
   const b = e.target.closest('[data-cert]'); if (b) openModal(`<img src="${esc(b.dataset.cert)}" alt="Certificado" style="width:100%;display:block">`);
+});
+// cambiar de imagen en la galería (miniaturas, flechas y teclado)
+let galK = 0;
+const galIr = k => {
+  const g = document.querySelector('.gal'); if (!g) return;
+  const n = +g.dataset.n; galK = (k + n) % n;
+  const th = g.querySelectorAll('.thumb');
+  $('galImg').src = th[galK].querySelector('img').src;
+  th.forEach((t, j) => t.classList.toggle('on', j === galK));
+};
+$('modalContent').addEventListener('click', e => {
+  const t = e.target.closest('.thumb'); if (t) return galIr(+t.dataset.k);
+  const b = e.target.closest('.gal-nav'); if (b) galIr(galK + +b.dataset.step);
+});
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') galIr(galK + 1);
+  if (e.key === 'ArrowLeft') galIr(galK - 1);
 });
 $('modalClose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
